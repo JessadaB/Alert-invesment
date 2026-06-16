@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: webull-market-discord-alerts
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DRY_RUN
+        value: 0
+      - key: MARKET_PROVIDER
+        value: webull
+      - key: SCAN_INTERVAL_SECONDS
+        value: 60
+      - key: DIGEST_INTERVAL_MINUTES
+        value: 60
+      - key: DISCORD_WEBHOOK_URL
+        sync: false
+      - key: WEBULL_APP_KEY
+        sync: false
+      - key: WEBULL_APP_SECRET
+        sync: false
+      - key: WEBULL_ACCESS_TOKEN
+        sync: false

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Market Alert Sync</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Webull market sync</p>
+        <h1>Market Alert Monitor</h1>
+      </div>
+      <button id="scanBtn" type="button">Scan Now</button>
+    </header>
+
+    <main>
+      <section class="metrics" aria-label="status metrics">
+        <div>
+          <span>Alerts</span>
+          <strong id="alerts">0</strong>
+        </div>
+        <div>
+          <span>Watch</span>
+          <strong id="watch">0</strong>
+        </div>
+        <div>
+          <span>Hold</span>
+          <strong id="hold">0</strong>
+        </div>
+        <div>
+          <span>Errors</span>
+          <strong id="errors">0</strong>
+        </div>
+      </section>
+
+      <section class="status-band">
+        <div>
+          <span class="label">Provider</span>
+          <strong id="provider">-</strong>
+        </div>
+        <div>
+          <span class="label">Discord</span>
+          <strong id="discord">-</strong>
+        </div>
+        <div>
+          <span class="label">Last scan</span>
+          <strong id="lastScan">-</strong>
+        </div>
+        <div>
+          <span class="label">Next scan</span>
+          <strong id="nextScan">-</strong>
+        </div>
+      </section>
+
+      <section class="grid" id="cards"></section>
+
+      <section class="table-wrap">
+        <div class="section-head">
+          <h2>Full Watchlist</h2>
+          <span id="scanState">Idle</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Type</th>
+              <th>Signal</th>
+              <th>Focus</th>
+              <th>Score</th>
+              <th>Price</th>
+              <th>5D</th>
+              <th>1M</th>
+              <th>YTD</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+
+      <section class="events">
+        <div class="section-head">
+          <h2>Events</h2>
+          <span id="updatedAt">-</span>
+        </div>
+        <div id="events"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

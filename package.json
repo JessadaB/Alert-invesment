@@ -1,0 +1,17 @@
+{
+  "name": "webull-market-discord-alerts",
+  "version": "1.0.0",
+  "description": "Web market sync service with buy-alert scoring and Discord alerts.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "DRY_RUN=1 node server.js",
+    "scan": "DRY_RUN=1 node server.js --once",
+    "cf:dev": "npx wrangler dev --config cf-worker/wrangler.toml",
+    "cf:deploy": "npx wrangler deploy --config cf-worker/wrangler.toml"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

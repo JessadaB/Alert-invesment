@@ -1,0 +1,26 @@
+name = "market-alert-cron"
+main = "src/worker.js"
+compatibility_date = "2026-06-16"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+DRY_RUN = "1"
+MARKET_PROVIDER = "demo"
+WATCHLIST = "SPY:etf,QQQ:etf,IWM:etf,TLT:etf,GLD:commodity,BTCUSD:crypto,ETHUSD:crypto"
+SCAN_INTERVAL_MINUTES = "5"
+DIGEST_INTERVAL_MINUTES = "60"
+ALERT_MIN_SCORE = "65"
+WATCH_MIN_SCORE = "45"
+STRONG_ALERT_MIN_SCORE = "85"
+ALERT_COOLDOWN_MINUTES = "60"
+DEFAULT_ANALYST_UPSIDE = "12"
+WEBULL_HTTP_ENDPOINT = "https://api.webull.com"
+WEBULL_REGION_ID = "us"
+
+# Create KV first, then replace id below:
+# npx wrangler kv namespace create ALERT_STATE --config cf-worker/wrangler.toml
+# [[kv_namespaces]]
+# binding = "ALERT_STATE"
+# id = "replace-with-your-kv-namespace-id"
