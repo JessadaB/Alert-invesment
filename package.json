@@ -8,10 +8,15 @@
     "dev": "DRY_RUN=1 node server.js",
     "scan": "DRY_RUN=1 node server.js --once",
     "cf:dev": "npx wrangler dev --config cf-worker/wrangler.toml",
-    "cf:deploy": "npx wrangler deploy --config cf-worker/wrangler.toml"
+    "cf:deploy": "npx wrangler deploy --config cf-worker/wrangler.toml",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
   },
   "engines": {
     "node": ">=18"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "wrangler": "^4.100.0"
+  }
 }
